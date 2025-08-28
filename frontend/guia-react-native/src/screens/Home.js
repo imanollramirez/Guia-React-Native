@@ -1,67 +1,54 @@
 // Importación de bibliotecas y componentes necesarios
-import React, { useState, useEffect } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { useCallback } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
-import CardProductos from '../components/CardProductos';
+import CardProducts from '../components/CardProducts';
+import useProducts from '../hooks/useProducts';
 
 const Home = ({ navigation }) => {
     // Definición del estado local para almacenar los productos
-    const [productos, setProductos] = useState([]);
-
-    // useEffect se ejecuta cuando el componente se monta
-    /*useEffect(() => {
-        // Define una consulta a la colección 'productos' en Firestore, ordenada por el campo 'creado' en orden descendente
-        const q = query(collection(database, 'productos'), orderBy('creado', 'desc'));
-        
-        // Escucha cambios en la consulta de Firestore en tiempo real
-        const unsubscribe = onSnapshot(q, (querySnapshot) => {
-            const docs = [];
-            querySnapshot.forEach((doc) => {
-                // Empuja cada documento con su ID a la lista de docs
-                docs.push({ id: doc.id, ...doc.data() });
-            });
-            // Actualiza el estado de productos con los datos recibidos
-            setProductos(docs);
-        });
-
-        // Limpieza de la suscripción al desmontar el componente
-        return () => unsubscribe();
-    }, []);*/
+    const {product,getProducts} = useProducts();
 
     // Función para navegar a la pantalla 'Add'
     const goToAdd = () => { 
-        navigation.navigate('/Add');
+        navigation.navigate('Add');
     }
+
+    // Refresca datos cada vez que la pantalla recibe el foco
+    useFocusEffect(
+      useCallback(() => {
+        getProducts();
+      }, [getProducts])
+    );
 
     // Función que renderiza cada item de la lista
     const renderItem = ({ item }) => (
-        <CardProductos
-            id={item.id}
-            nombre={item.nombre}
-            precio={item.precio}
-            vendido={item.vendido}
-            imagen={item.imagen}
+        <CardProducts
+            id={item._id}
+            name={item.name}
+            description={item.description}
+            price={item.price}
+            stock={item.stock}
         />
     );
-
-    // Renderiza la interfaz del componente Home
+    
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Productos Disponibles</Text>
 
             {/* Muestra la lista de productos si hay elementos, de lo contrario muestra un mensaje */}
-            {
-                productos.length !== 0 ?
+            { 
+                 product.length !== 0 ?
                 <FlatList
-                    data={productos}
+                    data={product}
                     renderItem={renderItem}
-                    keyExtractor={(item) => item.id}
+                    keyExtractor={(item) => item._id}
                     contentContainerStyle={styles.list}
                 />
                 : 
                 <Text style={styles.Subtitle}>No hay productos disponibles</Text>
             }
 
-            {/* Botón para navegar a la pantalla de agregar productos */}
             <TouchableOpacity
                 style={styles.Button}
                 onPress={goToAdd}>
@@ -90,7 +77,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     Subtitle: {
-        fontSize: 20,
+        fontSize: 18,
         fontWeight: 'bold',
         textAlign: 'center',
         marginBottom: 10,

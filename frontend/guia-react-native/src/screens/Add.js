@@ -1,61 +1,113 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, TextInput, Image, Alert } from 'react-native';
+import React, { useEffect} from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert } from 'react-native';
+import useProducts from "../hooks/useProducts";
 
-// Componente Add para agregar un nuevo producto
-const Add = ({ navigation }) => {
-    // Estado inicial del producto
-    const [producto, setProducto] = useState({
-        nombre: '',
-        precio: 0,
-    });
+// Componente Add para agregar un nuevo product
+const Add = ({ navigation, route }) => {
+  const { Id, Name, Desc, Price, Stock } = route?.params || {};
 
-    // Función para navegar a la pantalla de inicio
-    const goToHome = () => {
+  const {
+    name,
+    setName,
+    description,
+    setDescription,
+    price,
+    setPrice,
+    stock,
+    setStock,
+    addProducts,
+    updateProducts
+  } = useProducts();
+
+  useEffect(() => {
+    if (Id) {
+      setName(Name);
+      setDescription(Desc);
+      setPrice(Price);
+      setStock(Stock);
+    }
+  }, [Id]);
+
+  const goToHome = () => {
     navigation.goBack();
-    };
+  };
 
-    // Función para agregar el producto 
-    const agregarProducto = async () => {
-        try {
-            
+  const saveProduct = async () => {
+    try {
+      const prod = { name, description, price, stock };
 
-        } catch (error) {
-            console.error('Error al agregar el producto', error);
-            Alert.alert('Error', 'Ocurrió un error, Intente nuevamente.');
-        }
-    };
+      if (Id) {
+        await updateProducts(Id);
+        Alert.alert("Éxito", "Producto actualizado!.");
+      } else {
+        await addProducts(prod);
+      }
+      goToHome();
+      Alert.alert("Éxito", "Producto agregado!.");
+    } catch (error) {
+      console.log("error: " + error);
+    }
+  };
 
-    return (
-        <View style={styles.container}>
-            <Text style={styles.title}>Agregar producto</Text>
-            <View style={styles.inputContainer}>
-                <Text style={styles.label}>Nombre:</Text>
-                <TextInput
-                    style={styles.input}
-                    onChangeText={text => setProducto({ ...producto, nombre: text })}
-                    value={producto.nombre}
-                />
-            </View>
-            <View style={styles.inputContainer}>
-                <Text style={styles.label}>Precio:</Text>
-                <TextInput
-                    style={styles.input}
-                    onChangeText={text => setProducto({ ...producto, precio: parseFloat(text) })}
-                    value={producto.precio}
-                    keyboardType='numeric'
-                />
-            </View>
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>{Id ? "Editar producto" : "Agregar producto"}</Text>
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>Nombre:</Text>
+        <TextInput
+          style={styles.input}
+          onChangeText={(text) => setName(text)}
+          value={name}
+        />
+      </View>
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>Descripción:</Text>
+        <TextInput
+          style={styles.input}
+          onChangeText={(text) => setDescription(text)}
+          value={description}
+        />
+      </View>
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>Precio:</Text>
+        <TextInput
+          style={styles.input}
+          onChangeText={(text) => {
+            const numValue = parseFloat(text);
+            if (!isNaN(numValue) || text === "") {
+              setPrice(text === "" ? "" : numValue);
+            }
+          }}
+          value={price.toString()}
+          keyboardType="numeric"
+        />
+      </View>
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>Stock:</Text>
+        <TextInput
+          style={styles.input}
+          onChangeText={(text) => {
+            const numValue = parseFloat(text);
+            if (!isNaN(numValue) || text === "") {
+              setStock(text === "" ? "" : numValue);
+            }
+          }}
+          value={stock.toString()}
+          keyboardType="numeric"
+        />
+      </View>
 
-            <TouchableOpacity style={styles.button} onPress={agregarProducto}>
-                <Text style={styles.buttonText}>Agregar</Text>
-            </TouchableOpacity>
+      <TouchableOpacity style={styles.button} onPress={saveProduct}>
+        <Text style={styles.buttonText}>{Id ? "Editar" : "Agregar"}</Text>
+      </TouchableOpacity>
 
-            <TouchableOpacity style={styles.button} onPress={goToHome}>
-                <Text style={styles.buttonText}>Regresar</Text>
-            </TouchableOpacity>
-        </View>
-    );
+      <TouchableOpacity style={styles.button} onPress={goToHome}>
+        <Text style={styles.buttonText}>Regresar</Text>
+      </TouchableOpacity>
+    </View>
+  );
 };
+
 
 export default Add;
 

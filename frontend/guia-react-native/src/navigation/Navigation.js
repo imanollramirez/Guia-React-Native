@@ -9,16 +9,9 @@ const Stack = createStackNavigator();
 export default function Navigation() {
   return (
     <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="Splash"
-        screenOptions={{
-          headerShown: false,
-          gestureEnabled: true,
-          cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS, //Slide Animation
-        }}
-      >
+      <Stack.Navigator>
         <Stack.Screen name="Home" component={Home} options={{title:'Home'}} />
-        <Stack.Screen name="Add" component={Add} options={{presentation:'modal', title:'Agregar productos'}}/>
+        <Stack.Screen name="Add" component={Add} options={{presentation:'modal', title:'Productos'}}/>
 
       </Stack.Navigator>
     </NavigationContainer>
