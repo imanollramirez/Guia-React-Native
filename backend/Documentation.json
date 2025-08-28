@@ -1,0 +1,197 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "CRUD MERN",
+    "description": "This is the documentation for the repo.",
+    "contact": {
+      "email": "20230065@ricaldone.edu.sv"
+    },
+    "license": {
+      "name": "MongoDB, Express, React, Node.js",
+      "url": "https://openwebinars.net/blog/mern-stack-que-es-y-que-ventajas-ofrece/"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://virtserver.swaggerhub.com/none-3d8-783/MERN/1.0.0",
+      "description": "SwaggerHub API Auto Mocking"
+    }
+  ],
+  "paths": {
+    "/api/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Select a product",
+        "description": "**This methods helps us to get the data from the Product Collection.**",
+        "operationId": "get-api-products",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Update a product",
+        "description": "This method helps us to update the product",
+        "operationId": "put-api-products",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/api_products_body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Insert a product",
+        "description": "This method helps to insert a product",
+        "operationId": "post-api-products",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/api_products_body_1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Delete a product",
+        "description": "This method helps us to delete a product",
+        "operationId": "delete-api-products",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "api_products_body": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "3dboo0pleoaul"
+            }
+          },
+          "description": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "gewdzdh6s52rs"
+            }
+          },
+          "price": {
+            "maximum": 500,
+            "minimum": 0,
+            "type": "number",
+            "x-stoplight": {
+              "id": "wrdykj9jowkn8"
+            }
+          },
+          "stock": {
+            "maximum": 500,
+            "minimum": 0,
+            "type": "number",
+            "x-stoplight": {
+              "id": "c22a6qb3ktlj2"
+            }
+          }
+        }
+      },
+      "api_products_body_1": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "g9icjawekmspm"
+            }
+          },
+          "description": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "fpobimyl5x40e"
+            }
+          },
+          "price": {
+            "maximum": 500,
+            "minimum": 0,
+            "type": "number",
+            "x-stoplight": {
+              "id": "ovwwxblcvu47y"
+            }
+          },
+          "stock": {
+            "maximum": 500,
+            "minimum": 0,
+            "type": "number",
+            "x-stoplight": {
+              "id": "b9wpm8kjj27lk"
+            }
+          }
+        }
+      }
+    }
+  }
+}
